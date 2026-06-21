@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Notes</title>
+    <meta name="description" content="A beautiful, premium, and dynamic note-taking application.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+                <span>Lumina</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-filter="all">
+                    <i class="fa-solid fa-layer-group"></i> All Notes
+                </a>
+                <a href="#" class="nav-item" data-filter="favorites">
+                    <i class="fa-regular fa-star"></i> Favorites
+                </a>
+                <a href="#" class="nav-item" data-filter="recent">
+                    <i class="fa-regular fa-clock"></i> Recent
+                </a>
+                <a href="login.html" class="nav-item logout-link">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="storage-info">
+                    <div class="storage-text">
+                        <span>Local Storage</span>
+                        <span id="storageUsed">0%</span>
+                    </div>
+                    <div class="storage-bar">
+                        <div class="storage-progress" id="storageProgress"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search your notes...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="avatar">
+                        <img src="https://ui-avatars.com/api/?name=User&background=4f46e5&color=fff&rounded=true&bold=true"
+                            alt="User Avatar">
+                    </div>
+                </div>
+            </header>
+
+            <div class="notes-header">
+                <div>
+                    <h1 id="pageTitle">My Notes</h1>
+                    <p class="subtitle" id="noteCount">0 notes</p>
+                </div>
+            </div>
+
+            <!-- Notes Container -->
+            <div class="notes-grid" id="notesGrid">
+                <!-- Notes will be dynamically injected here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-icon">
+                    <i class="fa-regular fa-note-sticky"></i>
+                </div>
+                <h2>No notes found</h2>
+                <p>Create a new note to get started or try a different search.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="addNoteBtn" title="Create New Note">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <!-- Note Modal -->
+    <div class="modal-overlay" id="noteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <input type="text" id="noteTitle" class="note-title-input" placeholder="Note Title...">
+                <div class="modal-actions">
+                    <button class="icon-btn favorite-btn" id="favoriteToggleBtn" title="Toggle Favorite">
+                        <i class="fa-regular fa-star"></i>
+                    </button>
+                    <button class="icon-btn close-btn" id="closeModalBtn" title="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <textarea id="noteContent" class="note-content-input"
+                    placeholder="Start typing your ideas here..."></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <div class="color-picker-wrapper">
+                    <span>Theme:</span>
+                    <div class="color-picker" id="colorPicker">
+                        <!-- Color options will be injected here -->
+                    </div>
+                </div>
+                <div class="footer-buttons">
+                    <button class="btn btn-secondary" id="deleteNoteBtn" style="display: none;">
+                        <i class="fa-regular fa-trash-can"></i> Delete
+                    </button>
+                    <button class="btn btn-primary" id="saveNoteBtn">
+                        <i class="fa-solid fa-check"></i> Save Note
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
